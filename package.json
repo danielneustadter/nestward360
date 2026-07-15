@@ -1,0 +1,12 @@
+{
+  "name": "safecircle",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @safecircle/shared && npm run build -w @safecircle/api",
+    "test": "npm test -w @safecircle/api"
+  }
+}
