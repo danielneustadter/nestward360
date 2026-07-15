@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "SafeCircle",
+    "slug": "safecircle",
+    "version": "1.0.0",
+    "scheme": "safecircle",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "SafeCircle shows your location to the circles you join. Sharing is always visible and can be paused anytime.",
+        "NSLocationAlwaysAndWhenInUseUsageDescription": "Allow 'Always' so your circles can see your location and place alerts work when the app is closed. Sharing is always visible and can be paused anytime.",
+        "UIBackgroundModes": [
+          "location"
+        ]
+      }
+    },
+    "android": {
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_BACKGROUND_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "SafeCircle shows your location to the circles you join. Sharing is always visible and can be paused anytime.",
+          "isAndroidBackgroundLocationEnabled": true
+        }
+      ],
+      "expo-router",
+      "expo-secure-store"
+    ],
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}
