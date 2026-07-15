@@ -14,9 +14,9 @@ Updated: 2026-07-14 (session 1 — MVP built and verified)
 | 6 — Hardening & stores | adaptive cadence, EAS builds, store declarations, load tests | ⬜ not started |
 
 ## Verification evidence (session 1)
-- `npm test -w @safecircle/api`: 19/19 green (e2e flow + geofence unit tests).
+- `npm test -w @nestward/api`: 19/19 green (e2e flow + geofence unit tests).
 - Live smoke test over HTTP + WebSocket: location fan-out, SOS start/cancel, check-in, geofence arrive event all received.
-- Mobile: `tsc --noEmit` clean; `expo export` produced Android bundle; dev server serves SafeCircle manifest (SDK 57).
+- Mobile: `tsc --noEmit` clean; `expo export` produced Android bundle; dev server serves Nestward manifest (SDK 57).
 
 ## Next stories (Epic 6 + deferred)
 1. 4.4 per-user notification preferences (mute member/place).

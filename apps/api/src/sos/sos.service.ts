@@ -5,7 +5,7 @@ import {
   NotFoundException,
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
-import { CheckinEvent, SOCKET_EVENTS, SosEventPayload } from '@safecircle/shared';
+import { CheckinEvent, SOCKET_EVENTS, SosEventPayload } from '@nestward/shared';
 import * as bcrypt from 'bcryptjs';
 import { In, Repository } from 'typeorm';
 import { CircleMember, SosEvent, User } from '../entities';
@@ -48,7 +48,7 @@ export class SosService {
       recipients.map((u) => u.pushToken),
       {
         title: `🆘 ${user.name} triggered SOS`,
-        body: 'Open SafeCircle to see their live location.',
+        body: 'Open Nestward to see their live location.',
         data: { type: 'sos', sosId: event.id },
         critical: true,
       },

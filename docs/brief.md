@@ -1,10 +1,10 @@
-# Project Brief: SafeCircle
+# Project Brief: Nestward
 
 <!-- BMAD Analyst artifact -->
 
 ## Executive Summary
 
-SafeCircle is a cross-platform (iOS + Android) family safety app in the style of Life360: private groups ("Circles") share live location on a shared map, get alerts when members arrive at or leave named Places, and can trigger an SOS in an emergency. Built with React Native + Expo and a custom NestJS backend.
+Nestward is a cross-platform (iOS + Android) family safety app in the style of Life360: private groups ("Circles") share live location on a shared map, get alerts when members arrive at or leave named Places, and can trigger an SOS in an emergency. Built with React Native + Expo and a custom NestJS backend.
 
 ## Problem Statement
 

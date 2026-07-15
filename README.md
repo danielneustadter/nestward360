@@ -1,4 +1,4 @@
-# SafeCircle
+# Nestward
 
 A Life360-style family safety app: private Circles share live location on a map, get arrive/leave alerts for named Places, and can trigger SOS. Cross-platform via React Native + Expo; custom NestJS backend.
 
@@ -19,8 +19,8 @@ docs/           BMAD planning artifacts
 
 ```bash
 npm install
-npm run build -w @safecircle/shared
-npm run start:dev -w @safecircle/api        # API on http://localhost:3000, SQLite (sql.js) DB in apps/api/data/
+npm run build -w @nestward/shared
+npm run start:dev -w @nestward/api        # API on http://localhost:3000, SQLite (sql.js) DB in apps/api/data/
 ```
 
 Mobile (Expo Go on your phone, same Wi-Fi as your machine):
@@ -39,7 +39,7 @@ Scan the QR with Expo Go. Register two accounts (two phones or phone + second Ex
 ## Tests
 
 ```bash
-npm test -w @safecircle/api        # unit + e2e (in-memory DB)
+npm test -w @nestward/api        # unit + e2e (in-memory DB)
 ```
 
 ## Production notes

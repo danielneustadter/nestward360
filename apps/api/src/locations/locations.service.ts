@@ -7,7 +7,7 @@ import {
   PlaceTransitionEvent,
   SOCKET_EVENTS,
   TrailPoint,
-} from '@safecircle/shared';
+} from '@nestward/shared';
 import { In, LessThan, Repository } from 'typeorm';
 import {
   CircleMember,

@@ -1,16 +1,16 @@
 {
   "expo": {
-    "name": "SafeCircle",
-    "slug": "safecircle",
+    "name": "Nestward",
+    "slug": "nestward",
     "version": "1.0.0",
-    "scheme": "safecircle",
+    "scheme": "nestward",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "SafeCircle shows your location to the circles you join. Sharing is always visible and can be paused anytime.",
+        "NSLocationWhenInUseUsageDescription": "Nestward shows your location to the circles you join. Sharing is always visible and can be paused anytime.",
         "NSLocationAlwaysAndWhenInUseUsageDescription": "Allow 'Always' so your circles can see your location and place alerts work when the app is closed. Sharing is always visible and can be paused anytime.",
         "UIBackgroundModes": [
           "location"
@@ -37,7 +37,7 @@
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "SafeCircle shows your location to the circles you join. Sharing is always visible and can be paused anytime.",
+          "locationAlwaysAndWhenInUsePermission": "Nestward shows your location to the circles you join. Sharing is always visible and can be paused anytime.",
           "isAndroidBackgroundLocationEnabled": true
         }
       ],

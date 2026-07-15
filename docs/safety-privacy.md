@@ -1,4 +1,4 @@
-# SafeCircle — Safety & Privacy by Design
+# Nestward — Safety & Privacy by Design
 
 <!-- Hard requirements; referenced by prd.md NFR1. Location apps carry stalking/abuse risk; these rules are non-negotiable product invariants. -->
 

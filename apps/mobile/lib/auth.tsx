@@ -1,4 +1,4 @@
-import type { UserPublic } from '@safecircle/shared';
+import type { UserPublic } from '@nestward/shared';
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { api, clearTokens, getTokens, publicApi, setTokens } from './api';
 

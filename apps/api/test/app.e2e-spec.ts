@@ -8,7 +8,7 @@ import { AppModule } from '../src/app.module';
 import { LocationsService } from '../src/locations/locations.service';
 
 /** Full MVP flow: auth -> circle -> join -> locations -> places -> pause -> SOS -> retention. */
-describe('SafeCircle e2e', () => {
+describe('Nestward e2e', () => {
   let app: INestApplication;
   let http: any;
 

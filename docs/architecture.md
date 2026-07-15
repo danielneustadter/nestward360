@@ -1,4 +1,4 @@
-# SafeCircle Architecture
+# Nestward Architecture
 
 <!-- BMAD Architect artifact. Source PRD: docs/prd.md -->
 

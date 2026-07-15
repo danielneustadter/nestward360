@@ -1,11 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { LocationFix } from '@safecircle/shared';
+import type { LocationFix } from '@nestward/shared';
 import * as Battery from 'expo-battery';
 import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
 import { api } from './api';
 
-const BG_TASK = 'safecircle-location';
+const BG_TASK = 'nestward-location';
 const QUEUE_KEY = 'sc.fixQueue';
 
 async function queueFixes(fixes: LocationFix[]) {
@@ -83,7 +83,7 @@ export async function startTracking(): Promise<'granted' | 'denied'> {
           distanceInterval: 100,
           showsBackgroundLocationIndicator: true, // iOS: sharing is always visible
           foregroundService: {
-            notificationTitle: 'SafeCircle is sharing your location',
+            notificationTitle: 'Nestward is sharing your location',
             notificationBody: 'Visible to your circles. Pause anytime in the app.',
           },
         });

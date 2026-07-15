@@ -1,12 +1,12 @@
 {
-  "name": "safecircle",
+  "name": "nestward",
   "private": true,
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build -w @safecircle/shared && npm run build -w @safecircle/api",
-    "test": "npm test -w @safecircle/api"
+    "build": "npm run build -w @nestward/shared && npm run build -w @nestward/api",
+    "test": "npm test -w @nestward/api"
   }
 }

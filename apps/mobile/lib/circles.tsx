@@ -6,8 +6,8 @@ import type {
   PlaceTransitionEvent,
   SOCKET_EVENTS as EventsType,
   SosEventPayload,
-} from '@safecircle/shared';
-import { SOCKET_EVENTS } from '@safecircle/shared';
+} from '@nestward/shared';
+import { SOCKET_EVENTS } from '@nestward/shared';
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { api } from './api';
 import { connectSocket, syncRooms } from './socket';

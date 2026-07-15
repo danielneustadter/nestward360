@@ -1,4 +1,4 @@
-import type { MemberSnapshot, TrailPoint } from '@safecircle/shared';
+import type { MemberSnapshot, TrailPoint } from '@nestward/shared';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Alert,

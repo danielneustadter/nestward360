@@ -1,4 +1,4 @@
-import type { CircleDetail } from '@safecircle/shared';
+import type { CircleDetail } from '@nestward/shared';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useState } from 'react';
 import {

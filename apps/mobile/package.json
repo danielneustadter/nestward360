@@ -1,10 +1,10 @@
 {
-  "name": "@safecircle/mobile",
+  "name": "@nestward/mobile",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "dependencies": {
     "@react-native-async-storage/async-storage": "2.2.0",
-    "@safecircle/shared": "*",
+    "@nestward/shared": "*",
     "expo": "~57.0.4",
     "expo-battery": "~57.0.0",
     "expo-constants": "~57.0.3",

@@ -9,7 +9,7 @@ import {
   CircleSummary,
   MemberSnapshot,
   SOCKET_EVENTS,
-} from '@safecircle/shared';
+} from '@nestward/shared';
 import { randomBytes } from 'crypto';
 import { In, Repository } from 'typeorm';
 import { Circle, CircleMember, Place, User } from '../entities';

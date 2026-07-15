@@ -27,7 +27,7 @@ export default function Login() {
       style={s.wrap}
       behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
-      <Text style={s.logo}>🛟 SafeCircle</Text>
+      <Text style={s.logo}>🛟 Nestward</Text>
       <Text style={s.tag}>Your circle, always in sight</Text>
       <Input
         placeholder="Email"
