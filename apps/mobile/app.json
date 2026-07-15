@@ -1,16 +1,16 @@
 {
   "expo": {
-    "name": "Nestward",
-    "slug": "nestward",
+    "name": "Nestward360",
+    "slug": "nestward360",
     "version": "1.0.0",
-    "scheme": "nestward",
+    "scheme": "nestward360",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
-        "NSLocationWhenInUseUsageDescription": "Nestward shows your location to the circles you join. Sharing is always visible and can be paused anytime.",
+        "NSLocationWhenInUseUsageDescription": "Nestward360 shows your location to the circles you join. Sharing is always visible and can be paused anytime.",
         "NSLocationAlwaysAndWhenInUseUsageDescription": "Allow 'Always' so your circles can see your location and place alerts work when the app is closed. Sharing is always visible and can be paused anytime.",
         "UIBackgroundModes": [
           "location"
@@ -37,7 +37,7 @@
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "Nestward shows your location to the circles you join. Sharing is always visible and can be paused anytime.",
+          "locationAlwaysAndWhenInUsePermission": "Nestward360 shows your location to the circles you join. Sharing is always visible and can be paused anytime.",
           "isAndroidBackgroundLocationEnabled": true
         }
       ],

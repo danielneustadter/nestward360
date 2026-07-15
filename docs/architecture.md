@@ -1,4 +1,4 @@
-# Nestward Architecture
+# Nestward360 Architecture
 
 <!-- BMAD Architect artifact. Source PRD: docs/prd.md -->
 

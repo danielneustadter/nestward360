@@ -1,10 +1,10 @@
-# Project Brief: Nestward
+# Project Brief: Nestward360
 
 <!-- BMAD Analyst artifact -->
 
 ## Executive Summary
 
-Nestward is a cross-platform (iOS + Android) family safety app in the style of Life360: private groups ("Circles") share live location on a shared map, get alerts when members arrive at or leave named Places, and can trigger an SOS in an emergency. Built with React Native + Expo and a custom NestJS backend.
+Nestward360 is a cross-platform (iOS + Android) family safety app in the style of Life360: private groups ("Circles") share live location on a shared map, get alerts when members arrive at or leave named Places, and can trigger an SOS in an emergency. Built with React Native + Expo and a custom NestJS backend.
 
 ## Problem Statement
 

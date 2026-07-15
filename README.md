@@ -1,47 +1,102 @@
-# Nestward
+# 🛟 Nestward360
 
-A Life360-style family safety app: private Circles share live location on a map, get arrive/leave alerts for named Places, and can trigger SOS. Cross-platform via React Native + Expo; custom NestJS backend.
+**A cross-platform family safety app — private circles, live location on a shared map, place alerts, and SOS.**
 
-**Planning docs (BMAD-METHOD):** [docs/brief.md](docs/brief.md) → [docs/prd.md](docs/prd.md) → [docs/architecture.md](docs/architecture.md) · Safety invariants: [docs/safety-privacy.md](docs/safety-privacy.md)
+Nestward360 is a Life360-style app built with **React Native + Expo** (one codebase for iOS and Android) and a **NestJS** backend with realtime WebSocket fan-out. It was planned and built with the [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD) agentic workflow — the full planning chain (brief → PRD → architecture → sprint status) lives in [`docs/`](docs/).
 
-BMAD v6 is installed in `_bmad/` with Claude Code skills in `.claude/skills/` — run the `bmad-help` skill from this folder to drive the agent workflow (SM → Dev → QA story cycle against `docs/prd.md`).
+> ⚠️ **This is an MVP / reference project, not a production safety product.** Don't rely on it in real emergencies.
 
-## Layout
+## Features
+
+- 👥 **Private Circles** — invite-only groups joined by short-lived 6-character codes. Location is shared only inside circles you chose to join.
+- 🗺️ **Live map** — every member's position, battery level, and data freshness, streamed over Socket.IO in real time.
+- 📍 **Places & alerts** — named geofences (Home, School…) with server-side arrive/leave detection (haversine + hysteresis to prevent alert flapping) and push notifications.
+- 🆘 **SOS** — hold-to-trigger with countdown; alerts every circle over push + socket. Canceling requires a PIN, so a grabbed phone can't silence the alert.
+- 👋 **Check-in** — one-tap "I'm here" ping to the circle.
+- 🕐 **48-hour trail** — recent movement history, hard-deleted on schedule (retention enforced by deletion, not UI).
+- ⏸️ **Visible pause** — stop sharing per circle anytime; members see an explicit "paused" state, never stale data pretending to be live.
+
+## Safety & privacy by design
+
+Location apps carry stalking and abuse risks, so these are product invariants, not features (full doc: [`docs/safety-privacy.md`](docs/safety-privacy.md)):
+
+- **No covert tracking mode exists.** You always see who can see you.
+- Joining a circle happens only on the joiner's own device, with informed consent shown up front.
+- Invite codes expire after 24 hours.
+- Location history is purged after 48 hours; account deletion purges everything.
+- Coordinates never reach server logs.
+
+## Architecture
 
 ```
-apps/api        NestJS backend (REST + Socket.IO)
-apps/mobile     Expo React Native app (iOS + Android)
-packages/shared Shared DTO / socket event types
-docs/           BMAD planning artifacts
+apps/mobile (Expo RN, TS)          apps/api (NestJS, TS)
+┌──────────────────────┐  REST     ┌─────────────────────────┐
+│ expo-router screens  │──────────▶│ auth │ users │ circles  │
+│ socket.io-client     │◀──WS──────│ locations │ places      │
+│ react-native-maps    │           │ sos │ realtime gateway  │
+│ expo-location task   │  push     │ NotificationService     │
+│ expo-notifications   │◀──────────│  (Expo Push API)        │
+└──────────────────────┘           └───────────┬─────────────┘
+         packages/shared (DTOs, socket event types)
+                                   ┌───────────▼─────────────┐
+                                   │ dev: SQLite (sql.js)    │
+                                   │ prod: Postgres + PostGIS│
+                                   │       + Redis adapter   │
+                                   └─────────────────────────┘
 ```
 
-## Run it (dev, zero external services)
+Details in [`docs/architecture.md`](docs/architecture.md). Dev mode needs **zero external services** — the DB is pure-WASM SQLite and pushes log to the console. Production switches to Postgres/PostGIS + Redis via `DATABASE_URL` / `REDIS_URL` (`docker-compose.yml` included).
+
+## Quickstart
+
+Requirements: Node 20+, npm. No Docker needed for dev.
 
 ```bash
+git clone https://github.com/danielneustadter/nestward360.git
+cd nestward360
 npm install
-npm run build -w @nestward/shared
-npm run start:dev -w @nestward/api        # API on http://localhost:3000, SQLite (sql.js) DB in apps/api/data/
+npm run build -w @nestward360/shared
+npm run start:dev -w @nestward360/api        # API on http://localhost:3000
 ```
 
-Mobile (Expo Go on your phone, same Wi-Fi as your machine):
+**Phone (full experience, with map):** install [Expo Go](https://expo.dev/go), then
 
 ```bash
 cd apps/mobile
-# point the app at your machine's LAN IP:
-#   set EXPO_PUBLIC_API_URL=http://<your-lan-ip>:3000  (or edit .env)
-npx expo start
+npx expo start        # scan the QR; the app auto-detects your machine's LAN IP
 ```
 
-Scan the QR with Expo Go. Register two accounts (two phones or phone + second Expo Go session), create a circle on one, join by invite code on the other, and both appear live on the map.
+Register two accounts (two phones is best), create a circle on one, join by invite code on the other — both appear live on the map. In Expo Go you get foreground tracking; background tracking and real push need an EAS dev build.
 
-> Background tracking and real push notifications need an EAS dev build (`npx expo run:android`); in Expo Go you get foreground tracking and console-logged pushes.
+**Browser (quick look, no phone):**
+
+```bash
+cd apps/mobile
+npx expo start --web  # map renders as member cards on web; everything else works
+```
 
 ## Tests
 
 ```bash
-npm test -w @nestward/api        # unit + e2e (in-memory DB)
+npm test -w @nestward360/api    # 19 tests: full API flow e2e + geofence units, in-memory DB
 ```
 
-## Production notes
+CI runs build + tests + mobile typecheck on every push ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
-`docker-compose.yml` provides Postgres+PostGIS and Redis. Set `DATABASE_URL` to switch TypeORM to Postgres and `REDIS_URL` to enable the multi-instance Socket.IO adapter. See [docs/architecture.md](docs/architecture.md).
+## Project structure
+
+```
+apps/api          NestJS backend — REST + Socket.IO + geofencing + push
+apps/mobile       Expo app — expo-router, react-native-maps, background location
+packages/shared   Shared DTO / socket event types
+docs/             BMAD planning artifacts (brief, PRD, architecture, sprint status)
+_bmad/            BMAD-METHOD v6 install (agent workflow config)
+```
+
+## Roadmap
+
+Epic 6 in [`docs/sprint-status.md`](docs/sprint-status.md): per-user notification preferences, adaptive location cadence for battery, EAS builds with real push, store-compliance work (background-location declarations, privacy policy).
+
+## License
+
+[MIT](LICENSE)

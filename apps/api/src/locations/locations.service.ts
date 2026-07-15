@@ -7,7 +7,7 @@ import {
   PlaceTransitionEvent,
   SOCKET_EVENTS,
   TrailPoint,
-} from '@nestward/shared';
+} from '@nestward360/shared';
 import { In, LessThan, Repository } from 'typeorm';
 import {
   CircleMember,

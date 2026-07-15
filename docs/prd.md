@@ -1,4 +1,4 @@
-# Nestward PRD
+# Nestward360 PRD
 
 <!-- BMAD PM artifact. Source brief: docs/brief.md -->
 

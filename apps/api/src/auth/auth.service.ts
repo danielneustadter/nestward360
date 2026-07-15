@@ -5,7 +5,7 @@ import {
 } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { InjectRepository } from '@nestjs/typeorm';
-import { AuthResponse, AuthTokens, UserPublic } from '@nestward/shared';
+import { AuthResponse, AuthTokens, UserPublic } from '@nestward360/shared';
 import * as bcrypt from 'bcryptjs';
 import { Repository } from 'typeorm';
 import { User } from '../entities';

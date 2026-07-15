@@ -14,7 +14,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run build -w @nestward/shared
-      - run: npm run build -w @nestward/api
-      - run: npm test -w @nestward/api
-      - run: npm run typecheck -w @nestward/mobile
+      - run: npm run build -w @nestward360/shared
+      - run: npm run build -w @nestward360/api
+      - run: npm test -w @nestward360/api
+      - run: npm run typecheck -w @nestward360/mobile

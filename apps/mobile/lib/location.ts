@@ -1,11 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { LocationFix } from '@nestward/shared';
+import type { LocationFix } from '@nestward360/shared';
 import * as Battery from 'expo-battery';
 import * as Location from 'expo-location';
 import * as TaskManager from 'expo-task-manager';
+import { Platform } from 'react-native';
 import { api } from './api';
 
-const BG_TASK = 'nestward-location';
+const BG_TASK = 'nestward360-location';
 const QUEUE_KEY = 'sc.fixQueue';
 
 async function queueFixes(fixes: LocationFix[]) {
@@ -44,13 +45,15 @@ async function toFix(loc: Location.LocationObject): Promise<LocationFix> {
   };
 }
 
-// Background task (requires a dev build; not available in Expo Go on iOS).
-TaskManager.defineTask(BG_TASK, async ({ data, error }) => {
-  if (error || !data) return;
-  const { locations } = data as { locations: Location.LocationObject[] };
-  const fixes = await Promise.all(locations.map(toFix));
-  await flushFixes(fixes);
-});
+// Background task (requires a dev build; not available in Expo Go on iOS or on web).
+if (Platform.OS !== 'web') {
+  TaskManager.defineTask(BG_TASK, async ({ data, error }) => {
+    if (error || !data) return;
+    const { locations } = data as { locations: Location.LocationObject[] };
+    const fixes = await Promise.all(locations.map(toFix));
+    await flushFixes(fixes);
+  });
+}
 
 let foregroundSub: Location.LocationSubscription | null = null;
 
@@ -72,6 +75,7 @@ export async function startTracking(): Promise<'granted' | 'denied'> {
     async (loc) => flushFixes([await toFix(loc)]),
   );
 
+  if (Platform.OS === 'web') return 'granted';
   try {
     const bg = await Location.requestBackgroundPermissionsAsync();
     if (bg.status === 'granted') {
@@ -83,7 +87,7 @@ export async function startTracking(): Promise<'granted' | 'denied'> {
           distanceInterval: 100,
           showsBackgroundLocationIndicator: true, // iOS: sharing is always visible
           foregroundService: {
-            notificationTitle: 'Nestward is sharing your location',
+            notificationTitle: 'Nestward360 is sharing your location',
             notificationBody: 'Visible to your circles. Pause anytime in the app.',
           },
         });

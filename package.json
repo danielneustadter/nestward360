@@ -1,12 +1,12 @@
 {
-  "name": "nestward",
+  "name": "nestward360",
   "private": true,
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build -w @nestward/shared && npm run build -w @nestward/api",
-    "test": "npm test -w @nestward/api"
+    "build": "npm run build -w @nestward360/shared && npm run build -w @nestward360/api",
+    "test": "npm test -w @nestward360/api"
   }
 }

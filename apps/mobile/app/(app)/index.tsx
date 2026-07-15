@@ -1,4 +1,4 @@
-import type { MemberSnapshot, TrailPoint } from '@nestward/shared';
+import type { MemberSnapshot, TrailPoint } from '@nestward360/shared';
 import React, { useEffect, useRef, useState } from 'react';
 import {
   Alert,
@@ -9,7 +9,7 @@ import {
   Text,
   View,
 } from 'react-native';
-import MapView, { Circle as MapCircle, Marker, Polyline } from 'react-native-maps';
+import { AppMapView, MAP_AVAILABLE, MapCircle, Marker, Polyline } from '../../components/AppMap';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Avatar, Button, Input, colors, timeAgo } from '../../components/ui';
 import { api } from '../../lib/api';
@@ -19,7 +19,7 @@ import { useCircles } from '../../lib/circles';
 export default function MapScreen() {
   const { user } = useAuth();
   const { circles, activeId, active, activeSos, toasts, setActiveId, clearSosBanner } = useCircles();
-  const mapRef = useRef<MapView>(null);
+  const mapRef = useRef<any>(null);
   const [selected, setSelected] = useState<MemberSnapshot | null>(null);
   const [trail, setTrail] = useState<TrailPoint[]>([]);
   const [sosCountdown, setSosCountdown] = useState<number | null>(null);
@@ -33,7 +33,7 @@ export default function MapScreen() {
   useEffect(() => {
     setSelected(null);
     setTrail([]);
-    if (located.length > 0) {
+    if (MAP_AVAILABLE && located.length > 0) {
       mapRef.current?.fitToCoordinates(
         located.map((m) => ({ latitude: m.lat!, longitude: m.lng! })),
         { edgePadding: { top: 120, bottom: 220, left: 80, right: 80 }, animated: true },
@@ -89,7 +89,7 @@ export default function MapScreen() {
 
   return (
     <View style={s.wrap}>
-      <MapView
+      <AppMapView
         ref={mapRef}
         style={StyleSheet.absoluteFill}
         showsUserLocation
@@ -131,7 +131,7 @@ export default function MapScreen() {
             lineDashPattern={[6, 6]}
           />
         )}
-      </MapView>
+      </AppMapView>
 
       <SafeAreaView style={s.overlay} pointerEvents="box-none">
         {/* Circle switcher */}
@@ -164,6 +164,28 @@ export default function MapScreen() {
             <Text style={s.toastText}>{t.text}</Text>
           </View>
         ))}
+
+        {/* Web preview: no map, so show live member cards instead */}
+        {!MAP_AVAILABLE && (
+          <ScrollView style={s.webList}>
+            {(active?.members ?? []).map((m) => (
+              <Pressable key={m.userId} style={s.webRow} onPress={() => { setSelected(m); showTrail(m); }}>
+                <Avatar name={m.name} color={m.avatarColor} />
+                <View style={{ marginLeft: 10, flex: 1 }}>
+                  <Text style={s.memberName}>{m.name}</Text>
+                  <Text style={s.memberMeta}>
+                    {m.paused
+                      ? 'sharing paused'
+                      : m.lat != null
+                        ? `${timeAgo(m.recordedAt)} · ${m.lat.toFixed(4)}, ${m.lng!.toFixed(4)}`
+                        : 'no location yet'}
+                    {m.battery != null && !m.paused ? ` · 🔋${Math.round(m.battery * 100)}%` : ''}
+                  </Text>
+                </View>
+              </Pressable>
+            ))}
+          </ScrollView>
+        )}
 
         <View style={{ flex: 1 }} pointerEvents="box-none" />
 
@@ -269,6 +291,15 @@ const s = StyleSheet.create({
     alignSelf: 'center',
   },
   toastText: { color: '#fff', fontWeight: '600' },
+  webList: { marginTop: 10, maxHeight: 260, flexGrow: 0 },
+  webRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    padding: 10,
+    marginBottom: 8,
+  },
   memberCard: {
     flexDirection: 'row',
     alignItems: 'center',

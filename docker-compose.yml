@@ -3,9 +3,9 @@ services:
   db:
     image: postgis/postgis:16-3.4
     environment:
-      POSTGRES_USER: nestward
-      POSTGRES_PASSWORD: nestward
-      POSTGRES_DB: nestward
+      POSTGRES_USER: nestward360
+      POSTGRES_PASSWORD: nestward360
+      POSTGRES_DB: nestward360
     ports:
       - "5432:5432"
     volumes:

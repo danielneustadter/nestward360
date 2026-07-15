@@ -1,25 +1,39 @@
 import * as SecureStore from 'expo-secure-store';
+import { Platform } from 'react-native';
 import { API_URL } from './config';
 
 const ACCESS_KEY = 'sc.access';
 const REFRESH_KEY = 'sc.refresh';
 
+// SecureStore is native-only; web preview falls back to localStorage.
+const store = {
+  async get(key: string): Promise<string | null> {
+    if (Platform.OS === 'web') return globalThis.localStorage?.getItem(key) ?? null;
+    return SecureStore.getItemAsync(key);
+  },
+  async set(key: string, value: string) {
+    if (Platform.OS === 'web') return void globalThis.localStorage?.setItem(key, value);
+    await SecureStore.setItemAsync(key, value);
+  },
+  async del(key: string) {
+    if (Platform.OS === 'web') return void globalThis.localStorage?.removeItem(key);
+    await SecureStore.deleteItemAsync(key);
+  },
+};
+
 export async function getTokens() {
-  const [access, refresh] = await Promise.all([
-    SecureStore.getItemAsync(ACCESS_KEY),
-    SecureStore.getItemAsync(REFRESH_KEY),
-  ]);
+  const [access, refresh] = await Promise.all([store.get(ACCESS_KEY), store.get(REFRESH_KEY)]);
   return { access, refresh };
 }
 
 export async function setTokens(access: string, refresh: string) {
-  await SecureStore.setItemAsync(ACCESS_KEY, access);
-  await SecureStore.setItemAsync(REFRESH_KEY, refresh);
+  await store.set(ACCESS_KEY, access);
+  await store.set(REFRESH_KEY, refresh);
 }
 
 export async function clearTokens() {
-  await SecureStore.deleteItemAsync(ACCESS_KEY);
-  await SecureStore.deleteItemAsync(REFRESH_KEY);
+  await store.del(ACCESS_KEY);
+  await store.del(REFRESH_KEY);
 }
 
 export class ApiError extends Error {
