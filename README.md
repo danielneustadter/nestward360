@@ -16,6 +16,81 @@ Nestward360 is a Life360-style app built with **React Native + Expo** (one codeb
 - 🕐 **48-hour trail** — recent movement history, hard-deleted on schedule (retention enforced by deletion, not UI).
 - ⏸️ **Visible pause** — stop sharing per circle anytime; members see an explicit "paused" state, never stale data pretending to be live.
 
+## A tour of the app
+
+All screenshots are captured from the app running locally with live data — two circles, six members, real Socket.IO events. (These are from the web preview build; the map canvas itself renders natively on iOS/Android, so on web the map screen shows live member cards instead.)
+
+### Live circle view
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/03-map-family.png" width="260" alt="Map screen with member cards" /></td>
+    <td align="center"><img src="docs/screenshots/04-member-trail.png" width="260" alt="Selected member showing 48h trail" /></td>
+    <td align="center"><img src="docs/screenshots/05-live-toasts.png" width="260" alt="Realtime check-in and geofence toasts" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Everyone at a glance</b><br />Freshness, coordinates, and battery per member. Riley shows an explicit <i>paused</i> state — never stale data pretending to be live.</td>
+    <td align="center"><b>48-hour trail</b><br />Tap a member for their recent movement. History older than 48h is hard-deleted server-side.</td>
+    <td align="center"><b>Realtime events</b><br />A check-in and a server-side geofence arrival, pushed over Socket.IO the moment they happen.</td>
+  </tr>
+</table>
+
+### SOS lifecycle
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/07-sos-countdown.png" width="260" alt="SOS hold-to-trigger countdown" /></td>
+    <td align="center"><img src="docs/screenshots/06-sos-banner.png" width="260" alt="SOS banner seen by circle members" /></td>
+    <td align="center"><img src="docs/screenshots/08-sos-pin.png" width="260" alt="PIN required to cancel SOS" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Hold to trigger</b><br />A long-press plus a 5-second countdown stops pocket-dial alerts without slowing down a real one.</td>
+    <td align="center"><b>Every circle alerted</b><br />What the rest of the circle sees, instantly: banner, alert toast, and the member's live location.</td>
+    <td align="center"><b>PIN to cancel</b><br />Canceling an active SOS requires the owner's PIN — someone grabbing the phone can't silence it.</td>
+  </tr>
+</table>
+
+### Circles, invites, and places
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/10-circles.png" width="260" alt="Circles list with create and join" /></td>
+    <td align="center"><img src="docs/screenshots/11-circle-admin.png" width="260" alt="Circle admin view with invite code" /></td>
+    <td align="center"><img src="docs/screenshots/13-places.png" width="260" alt="Places with arrive/leave alerts" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Private circles</b><br />Create a circle or join one with a 6-character code — joining always happens on the joiner's own device.</td>
+    <td align="center"><b>Admin view</b><br />Invite codes expire after 24h and can be regenerated; members can be removed, and anyone can leave.</td>
+    <td align="center"><b>Places</b><br />Named geofences with arrive/leave detection done server-side (haversine + hysteresis, so no alert flapping).</td>
+  </tr>
+</table>
+
+### Consent and control
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/12-pause-toggle.png" width="260" alt="Visible pause state in a circle" /></td>
+    <td align="center"><img src="docs/screenshots/09-map-ski-trip.png" width="260" alt="Second circle on the switcher" /></td>
+    <td align="center"><img src="docs/screenshots/02-register.png" width="260" alt="Register screen with consent copy" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Visible pause</b><br />Stop sharing per circle anytime. Members see "paused" — the honest state, by design.</td>
+    <td align="center"><b>Per-circle sharing</b><br />Separate circles, separate audiences: the family doesn't follow you on the ski trip and vice versa.</td>
+    <td align="center"><b>Consent up front</b><br />The very first screen states exactly what sharing means and that it can always be paused.</td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/01-login.png" width="260" alt="Login screen" /></td>
+    <td align="center"><img src="docs/screenshots/14-settings.png" width="260" alt="Settings with SOS PIN and privacy summary" /></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Sign in</b><br />JWT auth with refresh tokens; tokens live in SecureStore on device.</td>
+    <td align="center"><b>Settings</b><br />SOS PIN management and the privacy rules restated in plain language — including full account purge.</td>
+  </tr>
+</table>
+
 ## Safety & privacy by design
 
 Location apps carry stalking and abuse risks, so these are product invariants, not features (full doc: [`docs/safety-privacy.md`](docs/safety-privacy.md)):

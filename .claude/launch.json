@@ -4,7 +4,7 @@
     {
       "name": "api",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "start:dev", "-w", "@nestward/api"],
+      "runtimeArgs": ["run", "start:dev", "-w", "@nestward360/api"],
       "port": 3000
     },
     {
